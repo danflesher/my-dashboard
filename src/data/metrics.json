@@ -1,0 +1,1538 @@
+[
+  {
+    "month": "2026-01",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 804,
+    "onTimeShipments": 738,
+    "avgTransitDays": 4.6
+  },
+  {
+    "month": "2026-01",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 583,
+    "onTimeShipments": 517,
+    "avgTransitDays": 5.2
+  },
+  {
+    "month": "2026-01",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 327,
+    "onTimeShipments": 278,
+    "avgTransitDays": 7.1
+  },
+  {
+    "month": "2026-01",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 125,
+    "onTimeShipments": 116,
+    "avgTransitDays": 2.6
+  },
+  {
+    "month": "2026-01",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 975,
+    "onTimeShipments": 885,
+    "avgTransitDays": 4.6
+  },
+  {
+    "month": "2026-01",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 658,
+    "onTimeShipments": 576,
+    "avgTransitDays": 5.3
+  },
+  {
+    "month": "2026-01",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 432,
+    "onTimeShipments": 365,
+    "avgTransitDays": 7.7
+  },
+  {
+    "month": "2026-01",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 159,
+    "onTimeShipments": 151,
+    "avgTransitDays": 2.7
+  },
+  {
+    "month": "2026-01",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1019,
+    "onTimeShipments": 936,
+    "avgTransitDays": 4.6
+  },
+  {
+    "month": "2026-01",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 705,
+    "onTimeShipments": 629,
+    "avgTransitDays": 5.3
+  },
+  {
+    "month": "2026-01",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 416,
+    "onTimeShipments": 352,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-01",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 176,
+    "onTimeShipments": 164,
+    "avgTransitDays": 2.3
+  },
+  {
+    "month": "2026-01",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 694,
+    "onTimeShipments": 574,
+    "avgTransitDays": 5
+  },
+  {
+    "month": "2026-01",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 442,
+    "onTimeShipments": 347,
+    "avgTransitDays": 6.4
+  },
+  {
+    "month": "2026-01",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 277,
+    "onTimeShipments": 210,
+    "avgTransitDays": 8
+  },
+  {
+    "month": "2026-01",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 105,
+    "onTimeShipments": 90,
+    "avgTransitDays": 2.9
+  },
+  {
+    "month": "2026-02",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 813,
+    "onTimeShipments": 754,
+    "avgTransitDays": 4.2
+  },
+  {
+    "month": "2026-02",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 529,
+    "onTimeShipments": 461,
+    "avgTransitDays": 5.2
+  },
+  {
+    "month": "2026-02",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 308,
+    "onTimeShipments": 261,
+    "avgTransitDays": 7.6
+  },
+  {
+    "month": "2026-02",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 121,
+    "onTimeShipments": 113,
+    "avgTransitDays": 2.2
+  },
+  {
+    "month": "2026-02",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1062,
+    "onTimeShipments": 971,
+    "avgTransitDays": 4.4
+  },
+  {
+    "month": "2026-02",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 635,
+    "onTimeShipments": 552,
+    "avgTransitDays": 5.6
+  },
+  {
+    "month": "2026-02",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 419,
+    "onTimeShipments": 362,
+    "avgTransitDays": 7.4
+  },
+  {
+    "month": "2026-02",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 167,
+    "onTimeShipments": 157,
+    "avgTransitDays": 2.4
+  },
+  {
+    "month": "2026-02",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1044,
+    "onTimeShipments": 951,
+    "avgTransitDays": 4.6
+  },
+  {
+    "month": "2026-02",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 716,
+    "onTimeShipments": 627,
+    "avgTransitDays": 5.6
+  },
+  {
+    "month": "2026-02",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 397,
+    "onTimeShipments": 335,
+    "avgTransitDays": 7.5
+  },
+  {
+    "month": "2026-02",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 161,
+    "onTimeShipments": 152,
+    "avgTransitDays": 2.4
+  },
+  {
+    "month": "2026-02",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 720,
+    "onTimeShipments": 602,
+    "avgTransitDays": 5.3
+  },
+  {
+    "month": "2026-02",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 446,
+    "onTimeShipments": 348,
+    "avgTransitDays": 6
+  },
+  {
+    "month": "2026-02",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 291,
+    "onTimeShipments": 223,
+    "avgTransitDays": 8.4
+  },
+  {
+    "month": "2026-02",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 106,
+    "onTimeShipments": 90,
+    "avgTransitDays": 3.1
+  },
+  {
+    "month": "2026-03",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 929,
+    "onTimeShipments": 875,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-03",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 664,
+    "onTimeShipments": 591,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-03",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 364,
+    "onTimeShipments": 323,
+    "avgTransitDays": 6.8
+  },
+  {
+    "month": "2026-03",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 147,
+    "onTimeShipments": 142,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-03",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1224,
+    "onTimeShipments": 1144,
+    "avgTransitDays": 3.8
+  },
+  {
+    "month": "2026-03",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 800,
+    "onTimeShipments": 713,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-03",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 488,
+    "onTimeShipments": 435,
+    "avgTransitDays": 7.2
+  },
+  {
+    "month": "2026-03",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 180,
+    "onTimeShipments": 172,
+    "avgTransitDays": 2
+  },
+  {
+    "month": "2026-03",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1249,
+    "onTimeShipments": 1159,
+    "avgTransitDays": 4.1
+  },
+  {
+    "month": "2026-03",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 783,
+    "onTimeShipments": 708,
+    "avgTransitDays": 5
+  },
+  {
+    "month": "2026-03",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 486,
+    "onTimeShipments": 421,
+    "avgTransitDays": 6.9
+  },
+  {
+    "month": "2026-03",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 205,
+    "onTimeShipments": 197,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-03",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 805,
+    "onTimeShipments": 752,
+    "avgTransitDays": 4.1
+  },
+  {
+    "month": "2026-03",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 555,
+    "onTimeShipments": 504,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-03",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 330,
+    "onTimeShipments": 286,
+    "avgTransitDays": 7.2
+  },
+  {
+    "month": "2026-03",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 127,
+    "onTimeShipments": 121,
+    "avgTransitDays": 1.8
+  },
+  {
+    "month": "2026-04",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 995,
+    "onTimeShipments": 945,
+    "avgTransitDays": 4.3
+  },
+  {
+    "month": "2026-04",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 637,
+    "onTimeShipments": 571,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-04",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 394,
+    "onTimeShipments": 342,
+    "avgTransitDays": 6.7
+  },
+  {
+    "month": "2026-04",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 150,
+    "onTimeShipments": 143,
+    "avgTransitDays": 1.8
+  },
+  {
+    "month": "2026-04",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1260,
+    "onTimeShipments": 1173,
+    "avgTransitDays": 4
+  },
+  {
+    "month": "2026-04",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 801,
+    "onTimeShipments": 733,
+    "avgTransitDays": 4.7
+  },
+  {
+    "month": "2026-04",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 489,
+    "onTimeShipments": 434,
+    "avgTransitDays": 7.1
+  },
+  {
+    "month": "2026-04",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 199,
+    "onTimeShipments": 194,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-04",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1367,
+    "onTimeShipments": 1268,
+    "avgTransitDays": 4.1
+  },
+  {
+    "month": "2026-04",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 819,
+    "onTimeShipments": 744,
+    "avgTransitDays": 5.2
+  },
+  {
+    "month": "2026-04",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 530,
+    "onTimeShipments": 459,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-04",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 205,
+    "onTimeShipments": 201,
+    "avgTransitDays": 1.8
+  },
+  {
+    "month": "2026-04",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 805,
+    "onTimeShipments": 762,
+    "avgTransitDays": 4.2
+  },
+  {
+    "month": "2026-04",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 540,
+    "onTimeShipments": 493,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-04",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 331,
+    "onTimeShipments": 295,
+    "avgTransitDays": 7
+  },
+  {
+    "month": "2026-04",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 132,
+    "onTimeShipments": 127,
+    "avgTransitDays": 2
+  },
+  {
+    "month": "2026-05",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 913,
+    "onTimeShipments": 858,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-05",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 601,
+    "onTimeShipments": 551,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-05",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 352,
+    "onTimeShipments": 312,
+    "avgTransitDays": 7
+  },
+  {
+    "month": "2026-05",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 145,
+    "onTimeShipments": 141,
+    "avgTransitDays": 2
+  },
+  {
+    "month": "2026-05",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1143,
+    "onTimeShipments": 1080,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-05",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 733,
+    "onTimeShipments": 670,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-05",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 438,
+    "onTimeShipments": 386,
+    "avgTransitDays": 7.1
+  },
+  {
+    "month": "2026-05",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 188,
+    "onTimeShipments": 183,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-05",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1158,
+    "onTimeShipments": 1104,
+    "avgTransitDays": 4
+  },
+  {
+    "month": "2026-05",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 761,
+    "onTimeShipments": 680,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-05",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 479,
+    "onTimeShipments": 420,
+    "avgTransitDays": 7.2
+  },
+  {
+    "month": "2026-05",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 185,
+    "onTimeShipments": 180,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-05",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 797,
+    "onTimeShipments": 760,
+    "avgTransitDays": 4
+  },
+  {
+    "month": "2026-05",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 529,
+    "onTimeShipments": 485,
+    "avgTransitDays": 4.8
+  },
+  {
+    "month": "2026-05",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 331,
+    "onTimeShipments": 287,
+    "avgTransitDays": 6.7
+  },
+  {
+    "month": "2026-05",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 124,
+    "onTimeShipments": 120,
+    "avgTransitDays": 2.2
+  },
+  {
+    "month": "2026-06",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 928,
+    "onTimeShipments": 866,
+    "avgTransitDays": 3.8
+  },
+  {
+    "month": "2026-06",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 623,
+    "onTimeShipments": 560,
+    "avgTransitDays": 5
+  },
+  {
+    "month": "2026-06",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 337,
+    "onTimeShipments": 294,
+    "avgTransitDays": 6.9
+  },
+  {
+    "month": "2026-06",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 131,
+    "onTimeShipments": 126,
+    "avgTransitDays": 1.7
+  },
+  {
+    "month": "2026-06",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1153,
+    "onTimeShipments": 1069,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-06",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 755,
+    "onTimeShipments": 680,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-06",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 430,
+    "onTimeShipments": 381,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-06",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 183,
+    "onTimeShipments": 174,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-06",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1167,
+    "onTimeShipments": 1106,
+    "avgTransitDays": 4.1
+  },
+  {
+    "month": "2026-06",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 813,
+    "onTimeShipments": 738,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-06",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 442,
+    "onTimeShipments": 392,
+    "avgTransitDays": 6.8
+  },
+  {
+    "month": "2026-06",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 172,
+    "onTimeShipments": 167,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-06",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 742,
+    "onTimeShipments": 707,
+    "avgTransitDays": 3.8
+  },
+  {
+    "month": "2026-06",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 535,
+    "onTimeShipments": 484,
+    "avgTransitDays": 5.3
+  },
+  {
+    "month": "2026-06",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 311,
+    "onTimeShipments": 274,
+    "avgTransitDays": 6.9
+  },
+  {
+    "month": "2026-06",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 123,
+    "onTimeShipments": 119,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-07",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 865,
+    "onTimeShipments": 817,
+    "avgTransitDays": 3.7
+  },
+  {
+    "month": "2026-07",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 574,
+    "onTimeShipments": 517,
+    "avgTransitDays": 5.3
+  },
+  {
+    "month": "2026-07",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 359,
+    "onTimeShipments": 314,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-07",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 133,
+    "onTimeShipments": 128,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-07",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1043,
+    "onTimeShipments": 977,
+    "avgTransitDays": 4.3
+  },
+  {
+    "month": "2026-07",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 718,
+    "onTimeShipments": 647,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-07",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 463,
+    "onTimeShipments": 401,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-07",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 166,
+    "onTimeShipments": 158,
+    "avgTransitDays": 2.2
+  },
+  {
+    "month": "2026-07",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1103,
+    "onTimeShipments": 1030,
+    "avgTransitDays": 3.7
+  },
+  {
+    "month": "2026-07",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 729,
+    "onTimeShipments": 661,
+    "avgTransitDays": 5.2
+  },
+  {
+    "month": "2026-07",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 456,
+    "onTimeShipments": 397,
+    "avgTransitDays": 6.9
+  },
+  {
+    "month": "2026-07",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 185,
+    "onTimeShipments": 178,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-07",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 715,
+    "onTimeShipments": 665,
+    "avgTransitDays": 4.1
+  },
+  {
+    "month": "2026-07",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 502,
+    "onTimeShipments": 458,
+    "avgTransitDays": 5
+  },
+  {
+    "month": "2026-07",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 291,
+    "onTimeShipments": 254,
+    "avgTransitDays": 6.8
+  },
+  {
+    "month": "2026-07",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 112,
+    "onTimeShipments": 108,
+    "avgTransitDays": 1.8
+  },
+  {
+    "month": "2026-08",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 839,
+    "onTimeShipments": 786,
+    "avgTransitDays": 4.2
+  },
+  {
+    "month": "2026-08",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 602,
+    "onTimeShipments": 540,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-08",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 378,
+    "onTimeShipments": 329,
+    "avgTransitDays": 6.7
+  },
+  {
+    "month": "2026-08",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 141,
+    "onTimeShipments": 136,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-08",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1101,
+    "onTimeShipments": 1049,
+    "avgTransitDays": 4.3
+  },
+  {
+    "month": "2026-08",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 781,
+    "onTimeShipments": 709,
+    "avgTransitDays": 4.8
+  },
+  {
+    "month": "2026-08",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 450,
+    "onTimeShipments": 393,
+    "avgTransitDays": 7.2
+  },
+  {
+    "month": "2026-08",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 170,
+    "onTimeShipments": 167,
+    "avgTransitDays": 2
+  },
+  {
+    "month": "2026-08",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1120,
+    "onTimeShipments": 1051,
+    "avgTransitDays": 3.8
+  },
+  {
+    "month": "2026-08",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 727,
+    "onTimeShipments": 667,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-08",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 491,
+    "onTimeShipments": 427,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-08",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 190,
+    "onTimeShipments": 184,
+    "avgTransitDays": 1.7
+  },
+  {
+    "month": "2026-08",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 803,
+    "onTimeShipments": 745,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-08",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 515,
+    "onTimeShipments": 468,
+    "avgTransitDays": 5.2
+  },
+  {
+    "month": "2026-08",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 304,
+    "onTimeShipments": 270,
+    "avgTransitDays": 6.9
+  },
+  {
+    "month": "2026-08",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 121,
+    "onTimeShipments": 118,
+    "avgTransitDays": 2.3
+  },
+  {
+    "month": "2026-09",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 964,
+    "onTimeShipments": 914,
+    "avgTransitDays": 4
+  },
+  {
+    "month": "2026-09",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 636,
+    "onTimeShipments": 579,
+    "avgTransitDays": 5.2
+  },
+  {
+    "month": "2026-09",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 358,
+    "onTimeShipments": 316,
+    "avgTransitDays": 6.9
+  },
+  {
+    "month": "2026-09",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 145,
+    "onTimeShipments": 138,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-09",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1202,
+    "onTimeShipments": 1114,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-09",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 812,
+    "onTimeShipments": 733,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-09",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 445,
+    "onTimeShipments": 391,
+    "avgTransitDays": 6.8
+  },
+  {
+    "month": "2026-09",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 179,
+    "onTimeShipments": 173,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-09",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1199,
+    "onTimeShipments": 1142,
+    "avgTransitDays": 4.3
+  },
+  {
+    "month": "2026-09",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 785,
+    "onTimeShipments": 713,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-09",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 489,
+    "onTimeShipments": 432,
+    "avgTransitDays": 7
+  },
+  {
+    "month": "2026-09",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 186,
+    "onTimeShipments": 179,
+    "avgTransitDays": 1.9
+  },
+  {
+    "month": "2026-09",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 775,
+    "onTimeShipments": 731,
+    "avgTransitDays": 4.2
+  },
+  {
+    "month": "2026-09",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 525,
+    "onTimeShipments": 473,
+    "avgTransitDays": 4.8
+  },
+  {
+    "month": "2026-09",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 319,
+    "onTimeShipments": 282,
+    "avgTransitDays": 7.1
+  },
+  {
+    "month": "2026-09",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 117,
+    "onTimeShipments": 112,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-10",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 1121,
+    "onTimeShipments": 1054,
+    "avgTransitDays": 4.3
+  },
+  {
+    "month": "2026-10",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 698,
+    "onTimeShipments": 637,
+    "avgTransitDays": 4.7
+  },
+  {
+    "month": "2026-10",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 411,
+    "onTimeShipments": 359,
+    "avgTransitDays": 7
+  },
+  {
+    "month": "2026-10",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 170,
+    "onTimeShipments": 165,
+    "avgTransitDays": 1.8
+  },
+  {
+    "month": "2026-10",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1361,
+    "onTimeShipments": 1276,
+    "avgTransitDays": 3.8
+  },
+  {
+    "month": "2026-10",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 908,
+    "onTimeShipments": 823,
+    "avgTransitDays": 5.3
+  },
+  {
+    "month": "2026-10",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 512,
+    "onTimeShipments": 451,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-10",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 199,
+    "onTimeShipments": 190,
+    "avgTransitDays": 2.2
+  },
+  {
+    "month": "2026-10",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1439,
+    "onTimeShipments": 1348,
+    "avgTransitDays": 4
+  },
+  {
+    "month": "2026-10",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 988,
+    "onTimeShipments": 902,
+    "avgTransitDays": 5.3
+  },
+  {
+    "month": "2026-10",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 574,
+    "onTimeShipments": 500,
+    "avgTransitDays": 6.7
+  },
+  {
+    "month": "2026-10",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 211,
+    "onTimeShipments": 203,
+    "avgTransitDays": 2.3
+  },
+  {
+    "month": "2026-10",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 880,
+    "onTimeShipments": 834,
+    "avgTransitDays": 4.2
+  },
+  {
+    "month": "2026-10",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 581,
+    "onTimeShipments": 532,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-10",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 372,
+    "onTimeShipments": 325,
+    "avgTransitDays": 7.2
+  },
+  {
+    "month": "2026-10",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 141,
+    "onTimeShipments": 136,
+    "avgTransitDays": 2
+  },
+  {
+    "month": "2026-11",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 1124,
+    "onTimeShipments": 1050,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-11",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 750,
+    "onTimeShipments": 685,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-11",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 462,
+    "onTimeShipments": 401,
+    "avgTransitDays": 7.1
+  },
+  {
+    "month": "2026-11",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 168,
+    "onTimeShipments": 163,
+    "avgTransitDays": 2.3
+  },
+  {
+    "month": "2026-11",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1358,
+    "onTimeShipments": 1290,
+    "avgTransitDays": 3.9
+  },
+  {
+    "month": "2026-11",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 901,
+    "onTimeShipments": 811,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-11",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 581,
+    "onTimeShipments": 514,
+    "avgTransitDays": 7.2
+  },
+  {
+    "month": "2026-11",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 212,
+    "onTimeShipments": 204,
+    "avgTransitDays": 2.3
+  },
+  {
+    "month": "2026-11",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1491,
+    "onTimeShipments": 1387,
+    "avgTransitDays": 4.2
+  },
+  {
+    "month": "2026-11",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 954,
+    "onTimeShipments": 877,
+    "avgTransitDays": 4.9
+  },
+  {
+    "month": "2026-11",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 628,
+    "onTimeShipments": 551,
+    "avgTransitDays": 6.7
+  },
+  {
+    "month": "2026-11",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 224,
+    "onTimeShipments": 219,
+    "avgTransitDays": 2.2
+  },
+  {
+    "month": "2026-11",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 991,
+    "onTimeShipments": 923,
+    "avgTransitDays": 4
+  },
+  {
+    "month": "2026-11",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 627,
+    "onTimeShipments": 563,
+    "avgTransitDays": 5.1
+  },
+  {
+    "month": "2026-11",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 401,
+    "onTimeShipments": 350,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-11",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 153,
+    "onTimeShipments": 146,
+    "avgTransitDays": 2
+  },
+  {
+    "month": "2026-12",
+    "region": "West",
+    "mode": "Truckload",
+    "shipments": 915,
+    "onTimeShipments": 827,
+    "avgTransitDays": 4.3
+  },
+  {
+    "month": "2026-12",
+    "region": "West",
+    "mode": "LTL",
+    "shipments": 592,
+    "onTimeShipments": 514,
+    "avgTransitDays": 5.4
+  },
+  {
+    "month": "2026-12",
+    "region": "West",
+    "mode": "Intermodal",
+    "shipments": 397,
+    "onTimeShipments": 343,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-12",
+    "region": "West",
+    "mode": "Air",
+    "shipments": 146,
+    "onTimeShipments": 135,
+    "avgTransitDays": 2.3
+  },
+  {
+    "month": "2026-12",
+    "region": "Midwest",
+    "mode": "Truckload",
+    "shipments": 1133,
+    "onTimeShipments": 1024,
+    "avgTransitDays": 4.6
+  },
+  {
+    "month": "2026-12",
+    "region": "Midwest",
+    "mode": "LTL",
+    "shipments": 778,
+    "onTimeShipments": 686,
+    "avgTransitDays": 5.4
+  },
+  {
+    "month": "2026-12",
+    "region": "Midwest",
+    "mode": "Intermodal",
+    "shipments": 443,
+    "onTimeShipments": 376,
+    "avgTransitDays": 7.3
+  },
+  {
+    "month": "2026-12",
+    "region": "Midwest",
+    "mode": "Air",
+    "shipments": 182,
+    "onTimeShipments": 172,
+    "avgTransitDays": 2.1
+  },
+  {
+    "month": "2026-12",
+    "region": "South",
+    "mode": "Truckload",
+    "shipments": 1232,
+    "onTimeShipments": 1141,
+    "avgTransitDays": 4.4
+  },
+  {
+    "month": "2026-12",
+    "region": "South",
+    "mode": "LTL",
+    "shipments": 822,
+    "onTimeShipments": 728,
+    "avgTransitDays": 5.5
+  },
+  {
+    "month": "2026-12",
+    "region": "South",
+    "mode": "Intermodal",
+    "shipments": 496,
+    "onTimeShipments": 422,
+    "avgTransitDays": 7.7
+  },
+  {
+    "month": "2026-12",
+    "region": "South",
+    "mode": "Air",
+    "shipments": 183,
+    "onTimeShipments": 174,
+    "avgTransitDays": 2.5
+  },
+  {
+    "month": "2026-12",
+    "region": "Northeast",
+    "mode": "Truckload",
+    "shipments": 838,
+    "onTimeShipments": 681,
+    "avgTransitDays": 5
+  },
+  {
+    "month": "2026-12",
+    "region": "Northeast",
+    "mode": "LTL",
+    "shipments": 520,
+    "onTimeShipments": 413,
+    "avgTransitDays": 6
+  },
+  {
+    "month": "2026-12",
+    "region": "Northeast",
+    "mode": "Intermodal",
+    "shipments": 315,
+    "onTimeShipments": 237,
+    "avgTransitDays": 8.4
+  },
+  {
+    "month": "2026-12",
+    "region": "Northeast",
+    "mode": "Air",
+    "shipments": 129,
+    "onTimeShipments": 111,
+    "avgTransitDays": 3.3
+  }
+]

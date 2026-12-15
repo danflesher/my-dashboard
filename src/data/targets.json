@@ -1,0 +1,6 @@
+{
+  "shipments": 9000,
+  "onTimeRate": 0.92,
+  "avgTransitDays": 4.5,
+  "openExceptions": 40
+}
