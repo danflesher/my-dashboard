@@ -1,6 +1,11 @@
 {
-  "shipments": 9000,
   "onTimeRate": 0.92,
   "avgTransitDays": 4.5,
-  "openExceptions": 40
+  "avgTransitDaysByMode": {
+    "Air": 2,
+    "Truckload": 4,
+    "LTL": 5,
+    "Intermodal": 7
+  },
+  "maxAgedExceptions": 10
 }

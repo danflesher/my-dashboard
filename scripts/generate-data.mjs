@@ -28,10 +28,7 @@ const round = (n, d = 0) => {
   return Math.round(n * f) / f;
 };
 
-const MONTHS = [
-  '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06',
-  '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12',
-];
+const MONTH_NUMS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
 const REGIONS = ['West', 'Midwest', 'South', 'Northeast'];
 const MODES = ['Truckload', 'LTL', 'Intermodal', 'Air'];
 
@@ -62,49 +59,71 @@ const MODE_ON_TIME = { Air: 0.965, Truckload: 0.94, LTL: 0.905, Intermodal: 0.88
 const MODE_TRANSIT = { Air: 2, Truckload: 4, LTL: 5, Intermodal: 7 };
 
 const BASE_MONTHLY_SHIPMENTS = 9000;
+// 2025 ran 4-8% lower in volume than 2026, with the same seasonal shape.
+// A single scale (plus light per-row noise) keeps the yearly aggregate
+// reliably inside that band rather than drifting from averaged-out noise.
+const YEAR_2025_VOLUME_SCALE = randRange(0.92, 0.96);
+const YEAR_2025_ON_TIME_OFFSET = -0.015;
 
-const metrics = [];
-for (const month of MONTHS) {
-  const isWinter = WINTER_MONTHS.has(month);
-  for (const region of REGIONS) {
-    for (const mode of MODES) {
-      const base =
-        BASE_MONTHLY_SHIPMENTS *
-        REGION_WEIGHT[region] *
-        MODE_WEIGHT[mode] *
-        SEASON[month];
-      const shipments = Math.max(1, Math.round(base * randRange(0.94, 1.06)));
+/**
+ * Generates one year's month x region x mode rows. `volumeScale` and
+ * `onTimeOffset` let 2025 sit slightly below 2026 while sharing the same
+ * seasonal/regional/mode shape and winter "stories".
+ */
+function generateYearRows(year, volumeScale, onTimeOffset) {
+  const rows = [];
+  for (const monthNum of MONTH_NUMS) {
+    const month = `${year}-${monthNum}`;
+    const seasonKey = `2026-${monthNum}`;
+    const isWinter = WINTER_MONTHS.has(seasonKey);
+    for (const region of REGIONS) {
+      for (const mode of MODES) {
+        const base =
+          BASE_MONTHLY_SHIPMENTS *
+          REGION_WEIGHT[region] *
+          MODE_WEIGHT[mode] *
+          SEASON[seasonKey] *
+          volumeScale;
+        const shipments = Math.max(1, Math.round(base * randRange(0.94, 1.06)));
 
-      let onTimeRate = MODE_ON_TIME[mode];
-      // General winter dip (88-96% overall band is preserved).
-      if (isWinter) onTimeRate -= 0.025;
-      // Northeast underperforms specifically in winter months.
-      if (region === 'Northeast' && isWinter) onTimeRate -= 0.09;
-      onTimeRate += randRange(-0.015, 0.015);
-      onTimeRate = Math.min(0.985, Math.max(0.74, onTimeRate));
+        let onTimeRate = MODE_ON_TIME[mode] + onTimeOffset;
+        // General winter dip (88-96% overall band is preserved).
+        if (isWinter) onTimeRate -= 0.025;
+        // Northeast underperforms specifically in winter months.
+        if (region === 'Northeast' && isWinter) onTimeRate -= 0.09;
+        onTimeRate += randRange(-0.015, 0.015);
+        onTimeRate = Math.min(0.985, Math.max(0.74, onTimeRate));
 
-      let avgTransitDays = MODE_TRANSIT[mode];
-      if (isWinter) avgTransitDays += 0.4;
-      if (region === 'Northeast' && isWinter) avgTransitDays += 0.8;
-      avgTransitDays += randRange(-0.3, 0.3);
+        let avgTransitDays = MODE_TRANSIT[mode];
+        if (isWinter) avgTransitDays += 0.4;
+        if (region === 'Northeast' && isWinter) avgTransitDays += 0.8;
+        avgTransitDays += randRange(-0.3, 0.3);
 
-      metrics.push({
-        month,
-        region,
-        mode,
-        shipments,
-        onTimeShipments: Math.round(shipments * onTimeRate),
-        avgTransitDays: round(Math.max(1, avgTransitDays), 1),
-      });
+        rows.push({
+          year,
+          month,
+          region,
+          mode,
+          shipments,
+          onTimeShipments: Math.round(shipments * onTimeRate),
+          avgTransitDays: round(Math.max(1, avgTransitDays), 1),
+        });
+      }
     }
   }
+  return rows;
 }
 
+const metrics = [
+  ...generateYearRows(2025, YEAR_2025_VOLUME_SCALE, YEAR_2025_ON_TIME_OFFSET),
+  ...generateYearRows(2026, 1, 0),
+];
+
 const targets = {
-  shipments: BASE_MONTHLY_SHIPMENTS,
   onTimeRate: 0.92,
   avgTransitDays: 4.5,
-  openExceptions: 40,
+  avgTransitDaysByMode: { ...MODE_TRANSIT },
+  maxAgedExceptions: 10,
 };
 
 // --- Exceptions ---
@@ -155,15 +174,30 @@ const YEAR_START = new Date('2026-01-01T00:00:00Z');
 const DAY_MS = 24 * 60 * 60 * 1000;
 const daysBetween = (a, b) => Math.round((b.getTime() - a.getTime()) / DAY_MS);
 
+// Age buckets give a believable spread: some very fresh, a solid middle
+// band of 7+ day cases that need attention, and only a few left to linger
+// past a month.
+const MAX_DAYS_BACK = daysBetween(YEAR_START, TODAY);
+const AGE_BUCKETS = [
+  { min: 0, max: 2, weight: 0.22 },
+  { min: 3, max: 6, weight: 0.32 },
+  { min: 7, max: 29, weight: 0.38 },
+  { min: 30, max: Math.min(90, MAX_DAYS_BACK), weight: 0.08 },
+];
+
+function pickAgeBucket() {
+  const total = AGE_BUCKETS.reduce((sum, b) => sum + b.weight, 0);
+  let r = rand() * total;
+  for (const bucket of AGE_BUCKETS) {
+    r -= bucket.weight;
+    if (r <= 0) return bucket;
+  }
+  return AGE_BUCKETS[AGE_BUCKETS.length - 1];
+}
+
 function randomOpenedDate() {
-  // Weighted toward recent weeks: most exceptions opened in the last ~70 days,
-  // a smaller tail reaching back earlier in the year.
-  const recentWindowDays = 70;
-  const maxDaysBack = daysBetween(YEAR_START, TODAY);
-  const daysAgo =
-    rand() < 0.75
-      ? randInt(0, recentWindowDays)
-      : randInt(recentWindowDays, maxDaysBack);
+  const bucket = pickAgeBucket();
+  const daysAgo = randInt(bucket.min, bucket.max);
   const date = new Date(TODAY.getTime() - daysAgo * DAY_MS);
   return date;
 }

@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import KpiCard from '../components/KpiCard.vue'
 import FilterBar from '../components/FilterBar.vue'
+import ActiveFilterChips from '../components/ActiveFilterChips.vue'
 import VolumeOnTimeChart from '../components/VolumeOnTimeChart.vue'
 import ExceptionsByTypeChart from '../components/ExceptionsByTypeChart.vue'
+import RegionalPerformance from '../components/RegionalPerformance.vue'
+import ExceptionsTable from '../components/ExceptionsTable.vue'
 import { useDashboard } from '../composables/useDashboard'
 
 const { kpis } = useDashboard()
@@ -23,6 +26,8 @@ const { kpis } = useDashboard()
 
   <v-main>
     <v-container id="main-content" tabindex="-1" fluid class="py-8 px-6">
+      <ActiveFilterChips class="mb-6" />
+
       <h2 class="sr-only">Key performance indicators</h2>
       <v-row>
         <v-col v-for="kpi in kpis" :key="kpi.key" cols="12" sm="6" md="3">
@@ -39,6 +44,22 @@ const { kpis } = useDashboard()
         <v-col cols="12" md="4">
           <v-card variant="flat" border class="pa-6 h-100">
             <ExceptionsByTypeChart />
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row class="mt-4">
+        <v-col cols="12">
+          <v-card variant="flat" border class="pa-6">
+            <RegionalPerformance />
+          </v-card>
+        </v-col>
+      </v-row>
+
+      <v-row class="mt-4 mb-4">
+        <v-col cols="12">
+          <v-card variant="flat" border class="pa-6">
+            <ExceptionsTable />
           </v-card>
         </v-col>
       </v-row>

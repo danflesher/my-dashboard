@@ -1,11 +1,13 @@
+import type { ServiceMode } from './metrics';
+
 /** Business targets from src/data/targets.json. */
 export interface Targets {
-  /** Monthly shipment volume target for the whole business. */
-  shipments: number;
   /** Target on-time delivery rate, e.g. 0.92 for 92%. */
   onTimeRate: number;
-  /** Target average transit time in days (lower is better). */
+  /** Overall target average transit time in days, used when "All modes" is selected. */
   avgTransitDays: number;
-  /** Maximum acceptable open exception count (lower is better). */
-  openExceptions: number;
+  /** Mode-specific transit time targets in days (lower is better), used when a single mode is selected. */
+  avgTransitDaysByMode: Record<ServiceMode, number>;
+  /** Maximum acceptable count of exceptions open 7+ days (lower is better). */
+  maxAgedExceptions: number;
 }

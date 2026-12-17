@@ -1,45 +1,70 @@
 // Shared filter state and derived KPI calculations for the dashboard.
-// Every component reads from this single composable so the time filter stays
-// in sync everywhere. V2 will extend the same `filters` state with region
-// and mode without changing this module's shape.
+// Every component reads from this single composable so Time period, Region,
+// and Service mode stay in sync everywhere. Calculation logic (totals,
+// weighted averages, deltas vs target, year-over-year) lives here so
+// components stay presentational.
 import { computed, ref } from 'vue'
 import { mdiArrowDownBold, mdiArrowUpBold, mdiEqual } from '@mdi/js'
 import metricsData from '../data/metrics.json'
 import targetsData from '../data/targets.json'
 import exceptionsData from '../data/exceptions.json'
-import type { ExceptionRecord, MonthlyMetric, Targets } from '../types'
+import type { ExceptionRecord, MonthlyMetric, Region, ServiceMode, Targets } from '../types'
 
 const metrics = metricsData as MonthlyMetric[]
 const targets = targetsData as Targets
 const exceptions = exceptionsData as ExceptionRecord[]
+
+const metrics2026 = metrics.filter((row) => row.year === 2026)
+const metrics2025 = metrics.filter((row) => row.year === 2025)
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ]
 
-const ALL_MONTHS = Array.from(new Set(metrics.map((m) => m.month))).sort()
+const ALL_MONTHS = Array.from(new Set(metrics2026.map((m) => m.month))).sort()
+const REGIONS: Region[] = ['West', 'Midwest', 'South', 'Northeast']
+const MODES: ServiceMode[] = ['Truckload', 'LTL', 'Intermodal', 'Air']
+const EXCEPTION_TYPES = Array.from(new Set(exceptions.map((e) => e.type))).sort()
 
-export interface MonthOption {
-  value: string | null
+export interface SelectOption<T> {
+  value: T | null
   title: string
 }
 
-export type KpiStatus = 'on-target' | 'good' | 'bad'
+export type KpiStatus = 'on-target' | 'good' | 'bad' | 'neutral'
 
-export interface KpiStat {
+interface KpiBase {
   key: string
   label: string
-  value: number
   displayValue: string
-  target: number
-  targetDisplay: string
-  deltaDisplay: string
   status: KpiStatus
   statusLabel: string
-  /** mdi icon name representing the numeric direction of the delta (not good/bad). */
+  /** mdi icon name representing the numeric direction of the delta/comparison. */
   icon: string
 }
+
+/** On-Time Delivery Rate and Avg Transit Time: compared against a fixed target. */
+export interface TargetKpiStat extends KpiBase {
+  variant: 'target'
+  targetDisplay: string
+  deltaDisplay: string
+}
+
+/** Total Shipments: neutral year-over-year comparison, no target/status word. */
+export interface YoyKpiStat extends KpiBase {
+  variant: 'yoy'
+  comparisonDisplay: string
+}
+
+/** Open Exceptions: headline count plus severity/aging detail. */
+export interface ExceptionsKpiStat extends KpiBase {
+  variant: 'exceptions'
+  secondaryLines: string[]
+  deltaDisplay: string
+}
+
+export type KpiStat = TargetKpiStat | YoyKpiStat | ExceptionsKpiStat
 
 export interface MonthlyVolumePoint {
   month: string
@@ -54,21 +79,78 @@ export interface ExceptionTypeCount {
   count: number
 }
 
+export interface RegionalPerformanceRow {
+  region: Region
+  shipments: number
+  onTimeRate: number
+  avgTransitDays: number
+  vsTargetDisplay: string
+  /** mdi icon name for the vs-target direction (paired with vsTargetDisplay text, never color alone). */
+  vsTargetIcon: string
+  isBelowTarget: boolean
+  isSelected: boolean
+  isMuted: boolean
+}
+
+export interface FilterChip {
+  key: string
+  label: string
+  onRemove: () => void
+}
+
 // Module-scoped state so every component importing this composable shares it.
 const selectedMonth = ref<string | null>(null)
+const selectedRegion = ref<Region | null>(null)
+const selectedMode = ref<ServiceMode | null>(null)
+const selectedExceptionType = ref<string | null>(null)
 
 function monthLabel(month: string): string {
   const index = Number(month.slice(5, 7)) - 1
   return MONTH_NAMES[index] ?? month
 }
 
-const monthOptions = computed<MonthOption[]>(() => [
+const monthOptions = computed<SelectOption<string>[]>(() => [
   { value: null, title: 'All of 2026' },
   ...ALL_MONTHS.map((month) => ({ value: month, title: monthLabel(month) })),
 ])
 
-function rowsForMonth(month: string | null): MonthlyMetric[] {
-  return month === null ? metrics : metrics.filter((row) => row.month === month)
+const regionOptions = computed<SelectOption<Region>[]>(() => [
+  { value: null, title: 'All regions' },
+  ...REGIONS.map((region) => ({ value: region, title: region })),
+])
+
+const modeOptions = computed<SelectOption<ServiceMode>[]>(() => [
+  { value: null, title: 'All modes' },
+  ...MODES.map((mode) => ({ value: mode, title: mode })),
+])
+
+const exceptionTypeOptions = computed<SelectOption<string>[]>(() => [
+  { value: null, title: 'All types' },
+  ...EXCEPTION_TYPES.map((type) => ({ value: type, title: type })),
+])
+
+interface RowFilter {
+  month?: string | null
+  region?: Region | null
+  mode?: ServiceMode | null
+}
+
+function filterMetricRows(rows: MonthlyMetric[], filter: RowFilter): MonthlyMetric[] {
+  return rows.filter(
+    (row) =>
+      (!filter.month || row.month === filter.month) &&
+      (!filter.region || row.region === filter.region) &&
+      (!filter.mode || row.mode === filter.mode),
+  )
+}
+
+function filterExceptionRows(rows: ExceptionRecord[], filter: RowFilter): ExceptionRecord[] {
+  return rows.filter(
+    (row) =>
+      (!filter.month || row.openedDate.slice(0, 7) === filter.month) &&
+      (!filter.region || row.region === filter.region) &&
+      (!filter.mode || row.mode === filter.mode),
+  )
 }
 
 function sum(rows: MonthlyMetric[], key: 'shipments' | 'onTimeShipments'): number {
@@ -112,6 +194,12 @@ function formatSignedDays(days: number): string {
   return `${sign}${rounded.toFixed(1)} days`
 }
 
+function formatSignedPercent(pct: number): string {
+  const rounded = Math.round(pct * 10) / 10
+  const sign = rounded > 0 ? '+' : ''
+  return `${sign}${rounded.toFixed(1)}%`
+}
+
 /**
  * Builds the shared status fields (status, statusLabel, icon) for a KPI.
  * `higherIsBetter` controls both the status wording and which direction
@@ -122,7 +210,7 @@ function statusFor(
   target: number,
   higherIsBetter: boolean,
   tolerance: number,
-): Pick<KpiStat, 'status' | 'statusLabel' | 'icon'> {
+): Pick<KpiBase, 'status' | 'statusLabel' | 'icon'> {
   const diff = value - target
   if (Math.abs(diff) <= tolerance) {
     return { status: 'on-target', statusLabel: 'On target', icon: mdiEqual }
@@ -140,44 +228,114 @@ function statusFor(
 }
 
 export function useDashboard() {
-  const filteredRows = computed(() => rowsForMonth(selectedMonth.value))
+  const hasActiveFilters = computed(
+    () => selectedMonth.value !== null || selectedRegion.value !== null || selectedMode.value !== null,
+  )
+
+  function resetFilters() {
+    selectedMonth.value = null
+    selectedRegion.value = null
+    selectedMode.value = null
+  }
+
+  const activeFilterChips = computed<FilterChip[]>(() => {
+    const chips: FilterChip[] = []
+    if (selectedMonth.value) {
+      const month = selectedMonth.value
+      chips.push({ key: 'month', label: `Time: ${monthLabel(month)}`, onRemove: () => (selectedMonth.value = null) })
+    }
+    if (selectedRegion.value) {
+      chips.push({ key: 'region', label: `Region: ${selectedRegion.value}`, onRemove: () => (selectedRegion.value = null) })
+    }
+    if (selectedMode.value) {
+      chips.push({ key: 'mode', label: `Mode: ${selectedMode.value}`, onRemove: () => (selectedMode.value = null) })
+    }
+    return chips
+  })
+
+  function setRegionFilter(region: Region) {
+    selectedRegion.value = selectedRegion.value === region ? null : region
+  }
+
+  function setExceptionTypeFilter(type: string | null) {
+    selectedExceptionType.value = type
+  }
+
+  const filteredRows2026 = computed(() =>
+    filterMetricRows(metrics2026, {
+      month: selectedMonth.value,
+      region: selectedRegion.value,
+      mode: selectedMode.value,
+    }),
+  )
+
+  const priorYearRows = computed(() => {
+    const priorMonth = selectedMonth.value ? `2025${selectedMonth.value.slice(4)}` : null
+    return filterMetricRows(metrics2025, {
+      month: priorMonth,
+      region: selectedRegion.value,
+      mode: selectedMode.value,
+    })
+  })
+
+  // Open exceptions scoped by Time/Region/Mode (time period = opened in that period).
+  const filteredExceptions = computed(() =>
+    filterExceptionRows(exceptions, {
+      month: selectedMonth.value,
+      region: selectedRegion.value,
+      mode: selectedMode.value,
+    }),
+  )
+
+  const exceptionsForTable = computed(() =>
+    selectedExceptionType.value
+      ? filteredExceptions.value.filter((e) => e.type === selectedExceptionType.value)
+      : filteredExceptions.value,
+  )
 
   const kpis = computed<KpiStat[]>(() => {
-    const rows = filteredRows.value
-    const isFullYear = selectedMonth.value === null
+    const rows = filteredRows2026.value
 
     const totalShipments = sum(rows, 'shipments')
     const totalOnTime = sum(rows, 'onTimeShipments')
     const onTimeRate = totalShipments > 0 ? totalOnTime / totalShipments : 0
     const avgTransitDays = weightedAvgTransitDays(rows)
 
-    const shipmentsTarget = isFullYear ? targets.shipments * 12 : targets.shipments
-    const openExceptionsCount = isFullYear
-      ? exceptions.length
-      : exceptions.filter((e) => e.openedDate.slice(0, 7) === selectedMonth.value).length
+    const priorShipments = sum(priorYearRows.value, 'shipments')
+    const yoyPct =
+      priorShipments > 0 ? ((totalShipments - priorShipments) / priorShipments) * 100 : 0
+    const yoyIcon =
+      Math.abs(yoyPct) <= 0.05 ? mdiEqual : yoyPct > 0 ? mdiArrowUpBold : mdiArrowDownBold
 
-    const shipmentsStatus = statusFor(totalShipments, shipmentsTarget, true, shipmentsTarget * 0.005)
+    const transitTarget = selectedMode.value
+      ? targets.avgTransitDaysByMode[selectedMode.value]
+      : targets.avgTransitDays
+
+    const scopedExceptions = filteredExceptions.value
+    const openExceptionsCount = scopedExceptions.length
+    const highSeverityCount = scopedExceptions.filter((e) => e.severity === 'High').length
+    const agedCount = scopedExceptions.filter((e) => e.ageDays >= 7).length
+
     const onTimeStatus = statusFor(onTimeRate, targets.onTimeRate, true, 0.001)
-    const transitStatus = statusFor(avgTransitDays, targets.avgTransitDays, false, 0.05)
-    const exceptionsStatus = statusFor(openExceptionsCount, targets.openExceptions, false, 0.5)
+    const transitStatus = statusFor(avgTransitDays, transitTarget, false, 0.05)
+    const agedStatus = statusFor(agedCount, targets.maxAgedExceptions, false, 0.5)
 
     return [
       {
         key: 'shipments',
         label: 'Total Shipments',
-        value: totalShipments,
+        variant: 'yoy',
         displayValue: formatNumber(totalShipments),
-        target: shipmentsTarget,
-        targetDisplay: `Target: ${formatNumber(shipmentsTarget)}`,
-        deltaDisplay: `${formatSignedNumber(totalShipments - shipmentsTarget)} vs target`,
-        ...shipmentsStatus,
+        comparisonDisplay: `${formatSignedPercent(yoyPct)} vs same period last year`,
+        status: 'neutral',
+        statusLabel: '',
+        icon: yoyIcon,
       },
       {
         key: 'onTimeRate',
         label: 'On-Time Delivery Rate',
-        value: onTimeRate,
+        variant: 'target',
         displayValue: formatPercent(onTimeRate),
-        target: targets.onTimeRate,
         targetDisplay: `Target: ${formatPercent(targets.onTimeRate)}`,
         deltaDisplay: `${formatSignedPoints((onTimeRate - targets.onTimeRate) * 100)} vs target`,
         ...onTimeStatus,
@@ -185,30 +343,36 @@ export function useDashboard() {
       {
         key: 'avgTransitDays',
         label: 'Avg Transit Time',
-        value: avgTransitDays,
+        variant: 'target',
         displayValue: formatDays(avgTransitDays),
-        target: targets.avgTransitDays,
-        targetDisplay: `Target: ${formatDays(targets.avgTransitDays)}`,
-        deltaDisplay: `${formatSignedDays(avgTransitDays - targets.avgTransitDays)} vs target`,
+        targetDisplay: `Target: ${formatDays(transitTarget)}`,
+        deltaDisplay: `${formatSignedDays(avgTransitDays - transitTarget)} vs target`,
         ...transitStatus,
       },
       {
         key: 'openExceptions',
         label: 'Open Exceptions',
-        value: openExceptionsCount,
+        variant: 'exceptions',
         displayValue: formatNumber(openExceptionsCount),
-        target: targets.openExceptions,
-        targetDisplay: `Max: ${formatNumber(targets.openExceptions)}`,
-        deltaDisplay: `${formatSignedNumber(openExceptionsCount - targets.openExceptions)} vs max`,
-        ...exceptionsStatus,
+        secondaryLines: [
+          `${formatNumber(highSeverityCount)} high severity`,
+          `${formatNumber(agedCount)} open 7+ days`,
+        ],
+        deltaDisplay: `${formatSignedNumber(agedCount - targets.maxAgedExceptions)} vs max aged`,
+        ...agedStatus,
       },
     ]
   })
 
-  // Always all 12 months; the selected month (if any) is flagged for highlighting.
+  // Always all 12 months (region/mode filters still apply); the selected
+  // month (if any) is flagged for highlighting rather than narrowing the set.
   const monthlyVolume = computed<MonthlyVolumePoint[]>(() =>
     ALL_MONTHS.map((month) => {
-      const rows = rowsForMonth(month)
+      const rows = filterMetricRows(metrics2026, {
+        month,
+        region: selectedRegion.value,
+        mode: selectedMode.value,
+      })
       const shipments = sum(rows, 'shipments')
       const onTime = sum(rows, 'onTimeShipments')
       return {
@@ -222,12 +386,8 @@ export function useDashboard() {
   )
 
   const exceptionsByType = computed<ExceptionTypeCount[]>(() => {
-    const scoped =
-      selectedMonth.value === null
-        ? exceptions
-        : exceptions.filter((e) => e.openedDate.slice(0, 7) === selectedMonth.value)
     const counts = new Map<string, number>()
-    for (const exception of scoped) {
+    for (const exception of filteredExceptions.value) {
       counts.set(exception.type, (counts.get(exception.type) ?? 0) + 1)
     }
     return Array.from(counts, ([type, count]) => ({ type, count })).sort(
@@ -235,12 +395,65 @@ export function useDashboard() {
     )
   })
 
+  // Always all 4 regions (Time/Mode filters still apply); the selected
+  // region (if any) is flagged for highlighting, others for muting.
+  const regionalPerformance = computed<RegionalPerformanceRow[]>(() =>
+    REGIONS.map((region) => {
+      const rows = filterMetricRows(metrics2026, {
+        month: selectedMonth.value,
+        region,
+        mode: selectedMode.value,
+      })
+      const shipments = sum(rows, 'shipments')
+      const onTime = sum(rows, 'onTimeShipments')
+      const onTimeRate = shipments > 0 ? onTime / shipments : 0
+      const avgTransitDays = weightedAvgTransitDays(rows)
+      const { icon: vsTargetIcon } = statusFor(onTimeRate, targets.onTimeRate, true, 0.001)
+      return {
+        region,
+        shipments,
+        onTimeRate,
+        avgTransitDays,
+        vsTargetDisplay: `${formatSignedPoints((onTimeRate - targets.onTimeRate) * 100)} vs target`,
+        vsTargetIcon,
+        isBelowTarget: onTimeRate < targets.onTimeRate,
+        isSelected: selectedRegion.value === region,
+        isMuted: selectedRegion.value !== null && selectedRegion.value !== region,
+      }
+    }),
+  )
+
+  const regionalSummary = computed(() => {
+    const rows = regionalPerformance.value
+    if (rows.length === 0) return ''
+    const lowest = rows.reduce((worst, row) => (row.onTimeRate < worst.onTimeRate ? row : worst))
+    if (!lowest.isBelowTarget) {
+      return `All regions are at or above the ${formatPercent(targets.onTimeRate)} target; ${lowest.region} has the lowest rate at ${formatPercent(lowest.onTimeRate)}.`
+    }
+    const deltaPoints = Math.abs((lowest.onTimeRate - targets.onTimeRate) * 100)
+    return `${lowest.region} has the lowest on-time rate at ${formatPercent(lowest.onTimeRate)}, ${deltaPoints.toFixed(1)} pts below target.`
+  })
+
   return {
     selectedMonth,
+    selectedRegion,
+    selectedMode,
+    selectedExceptionType,
     monthOptions,
+    regionOptions,
+    modeOptions,
+    exceptionTypeOptions,
+    hasActiveFilters,
+    resetFilters,
+    activeFilterChips,
+    setRegionFilter,
+    setExceptionTypeFilter,
     kpis,
     monthlyVolume,
     exceptionsByType,
+    regionalPerformance,
+    regionalSummary,
+    exceptionsForTable,
     onTimeTarget: targets.onTimeRate,
   }
 }
